@@ -9,6 +9,7 @@
     "build": "npm run build --workspace frontend",
     "typecheck": "npm run typecheck --workspace frontend",
     "preview": "npm run preview --workspace frontend",
+    "test": "npm run build && node --test tests/*.test.mjs",
     "prebuild": "npm run typecheck"
   }
 }
