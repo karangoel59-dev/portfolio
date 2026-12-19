@@ -3,41 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a101a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="light dark" />
     <script>
-      // Apply a saved theme before first paint to avoid a flash.
+      // Apply a stored scheme before first paint to avoid a flash.
       try {
-        var t = localStorage.getItem("theme");
-        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        var savedScheme = localStorage.getItem("color-scheme");
+        if (savedScheme === "light" || savedScheme === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        }
       } catch (e) {}
     </script>
+    <meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)" />
+    <meta name="text-scale" content="scale" />
+    <title>Karan Goel — Systems &amp; AI Engineer</title>
     <meta
       name="description"
-      content="Karan Goel — AI Platform & Backend Systems Engineer. Production agents, retrieval, billing and observability, with infrastructure experience at Cleartrip."
+      content="Karan Goel — Systems and AI engineer building agentic execution runtimes, retrieval and reliable backends, with GCP/GKE infrastructure experience."
     />
-    <meta
-      property="og:title"
-      content="Karan Goel — AI Platform & Backend Systems Engineer"
-    />
+    <meta property="og:title" content="Karan Goel — Systems &amp; AI Engineer" />
     <meta
       property="og:description"
-      content="Production AI agents, reliable backends, and a portfolio of developer tools and applied ML projects."
+      content="Agentic execution runtimes, retrieval, backend reliability and cloud infrastructure. Selected work and open-source tools."
     />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://karangoel59-dev.github.io/portfolio/"
-    />
+    <meta property="og:url" content="https://karangoel59-dev.github.io/portfolio/" />
     <link rel="canonical" href="https://karangoel59-dev.github.io/portfolio/" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <title>Karan Goel — AI Platform & Backend Systems Engineer</title>
   </head>
   <body>
     <div id="root"></div>
