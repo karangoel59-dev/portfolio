@@ -14,15 +14,24 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="section" id={id} aria-labelledby={`${id}-title`}>
-      <header className="section-heading">
-        <span className="section-number">{number}</span>
-        <div>
-          <h2 id={`${id}-title`}>{title}</h2>
-          <p>{description}</p>
-        </div>
-      </header>
-      {children}
+    <section
+      className="section"
+      id={id}
+      aria-labelledby={`${id}-title`}
+      tabIndex={-1}
+    >
+      <div className="wrap">
+        <header className="section-head">
+          <span className="section-number" aria-hidden="true">
+            {number}
+          </span>
+          <div>
+            <h2 id={`${id}-title`}>{title}</h2>
+            <p>{description}</p>
+          </div>
+        </header>
+        {children}
+      </div>
     </section>
   );
 }
