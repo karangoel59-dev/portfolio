@@ -2,54 +2,88 @@ export interface Experience {
   title: string;
   company: string;
   location: string;
-  startDate: string;
-  endDate: string;
-  /** One-line summary shown above the highlights. */
+  dates: string;
+  /** Marks the current role with the "Now" pill. */
+  current?: boolean;
+  /** Short descriptive lead under the role title. */
   lead?: string;
   /** Main tools for the role, shown as chips. */
-  stack?: string[];
+  stack: string[];
   highlights: string[];
 }
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+  /** Host name used in the screen-reader suffix, e.g. "GitHub". */
+  host: string;
+}
+
 export interface Project {
   title: string;
+  category: string;
   date: string;
   techStack: string[];
-  link: string;
-  category: string;
-  description: string;
+  /** Single external link shown on the title. */
+  link?: string;
+  /** Host name used in the title link's screen-reader suffix. */
+  linkHost?: string;
+  /** Multiple links rendered below the description (plain title heading). */
+  links?: ProjectLink[];
+  description?: string;
+  /** Short line under a flagship title, e.g. repository/visibility note. */
+  subtitle?: string;
   status?: string;
-  /** Shown in the larger top row of the projects section. */
-  featured?: boolean;
   /** Short evidence-backed callout, e.g. "Adopted by other users". */
   badge?: string;
+  /** Visibility/status note on a flagship card. */
+  note?: string;
+  /** Full bullet list on a flagship card; backticks mark inline code. */
+  bullets?: string[];
+  /** Rendered as the full-width accent-topped card. */
+  flagship?: boolean;
 }
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  skills: string[];
+}
+
+export interface Education {
+  dates: string;
+  degree: string;
+  institution: string;
+  detail: string;
+}
+
 export interface PortfolioData {
   name: string;
   title: string;
   contact: {
     location: string;
-    phone: string;
     email: string;
     linkedin: string;
     github: string;
   };
+  heroLead: string;
   summary: string;
-  skills: { category: string; skills: string[] }[];
+  heroNote: string;
+  glance: {
+    nowTitle: string;
+    nowDetail: string;
+    focus: string;
+    relocation: string;
+    stack: string;
+  };
   experience: Experience[];
   projects: Project[];
-  education: {
-    degree: string;
-    institution: string;
-    startDate: string;
-    endDate: string;
-    detail: string;
-  }[];
-}
-export interface CareerEvent {
-  year: string;
-  title: string;
-  kind: "work" | "education" | "project";
-  dates: string;
-  subtitle: string;
-  description: string;
+  skills: SkillGroup[];
+  education: Education[];
+  languages: string;
+  contactSection: {
+    eyebrow: string;
+    title: string;
+    body: string;
+  };
 }
